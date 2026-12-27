@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /crm
+Disallow: /diagnostico
+
+Sitemap: https://vertexxconsulting.vercel.app/sitemap.xml

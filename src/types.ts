@@ -19,19 +19,6 @@ export const ContactStatuses = {
 
 export type Priority = 'Baixa' | 'Média' | 'Alta';
 
-export type View = 'Dashboard' | 'Contatos' | 'WhatsApp' | 'Conversas';
-
-export const Views = {
-  Dashboard: 'Dashboard',
-  Contacts: 'Contatos',
-  WhatsApp: 'WhatsApp',
-  Conversations: 'Conversas',
-} as const;
-
-export type ConversationStatus = 'Ativo' | 'Aguardando' | 'Encerrada';
-
-export type MessageSender = 'user' | 'agent';
-
 // ==================== INTERFACES ====================
 
 export interface ContactData {
@@ -57,6 +44,9 @@ export interface ContactData {
   diagnostic_invite_sent?: boolean;
   diagnostic_invite_sent_at?: string | null;
   diagnostic_completed_at?: string | null;
+  notify_status?: 'pending' | 'sent' | 'partial' | 'failed' | null;
+  notify_error?: string | null;
+  notified_at?: string | null;
 }
 
 export interface KanbanCardData {
@@ -77,55 +67,9 @@ export interface KanbanColumnData {
   cards: KanbanCardData[];
 }
 
-export interface ConnectionState {
-  instance: {
-    instanceName: string;
-    state: 'open' | 'close' | 'connecting';
-  };
-}
-
-export interface QRCodeResponse {
-  pairingCode: string | null;
-  code: string;
-  base64: string;
-  count: number;
-}
-
-export interface MessageData {
-  id: string;
-  text: string;
-  timestamp: string;
-  sender: MessageSender;
-  status: 'sent' | 'delivered' | 'read';
-}
-
 export interface DashboardMetrics {
   totalLeads: number;
   newToday: number;
   whatsappSent: number;
   conversionRate: number;
-}
-
-// ==================== CHAT / CONVERSATIONS ====================
-
-export interface Conversation {
-  id: string;
-  contact_id: string | null;
-  phone: string;
-  name: string | null;
-  status: ConversationStatus;
-  last_message: string | null;
-  last_message_at: string | null;
-  unread_count: number;
-  created_at: string;
-}
-
-export interface Message {
-  id: string;
-  conversation_id: string;
-  sender: MessageSender;
-  text: string;
-  timestamp: string;
-  status: 'sent' | 'delivered' | 'read';
-  evolution_id: string | null;
 }

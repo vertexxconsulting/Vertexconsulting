@@ -15,11 +15,12 @@ import { TeamView } from './views/TeamView';
 import { AutomationsView } from './views/AutomationsView';
 import { ProductsView } from './views/ProductsView';
 import { SettingsView } from './views/SettingsView';
+import Contacts from '../components/crm/Contacts';
 
 export default function CRMApp() {
   const [session, setSession] = useState<any>(null);
   const [userRole, setUserRole] = useState<string | null>(null);
-  const [activeView, setActiveView] = useState<ViewType>('pipeline');
+  const [activeView, setActiveView] = useState<ViewType>('leads');
 
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPass, setLoginPass] = useState('');
@@ -107,6 +108,7 @@ export default function CRMApp() {
 
   const renderActiveView = () => {
     switch (activeView) {
+      case 'leads': return <Contacts />;
       case 'pipeline': return <PipelineView />;
       case 'deals': return <DealsView />;
       case 'service': return <ServiceView />;

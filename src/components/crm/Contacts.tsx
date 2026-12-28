@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchContacts, updateContactStatus, updateContactNotes, deleteContact } from '../../services/contactService';
-import { sendLeadNotification } from '../../services/evolutionApi';
-import { supabase } from '../../services/supabaseClient';
+import { fetchContacts, updateContactStatus, updateContactNotes, deleteContact, resendLeadNotification } from '../../services/contactService';
 import { ContactStatuses, type ContactStatus, type ContactData } from '../../types';
 
 function InstagramIcon() {
@@ -101,12 +99,31 @@ export default function Contacts() {
     }
   };
 
+  const [resendingId, setResendingId] = useState<string | null>(null);
+  const [resendError, setResendError] = useState('');
+
   const handleResendWhatsApp = async (contact: ContactData) => {
-    if (!contact.phone) return;
-    const sent = await sendLeadNotification(contact.name, contact.phone);
-    if (sent) {
-      await supabase.from('contacts').update({ whatsapp_sent: true }).eq('id', contact.id);
+    setResendingId(contact.id);
+    setResendError('');
+    try {
+      await resendLeadNotification(contact.id);
       await loadContacts();
+    } catch (e) {
+      setResendError(e instanceof Error ? e.message : 'Não conseguimos reenviar o aviso.');
+    } finally {
+      setResendingId(null);
+    }
+  };
+
+  const notifyLabel = (c: ContactData) => {
+    switch (c.notify_status) {
+      case 'sent': return { text: 'Aviso enviado', color: '#81c784' };
+      case 'partial': return { text: 'Aviso parcial', color: '#e0b45c' };
+      case 'failed': return { text: 'Aviso falhou', color: '#e57373' };
+      case 'pending': return { text: 'Aviso pendente', color: '#e0b45c' };
+      default: return c.whatsapp_sent
+        ? { text: 'Aviso enviado', color: '#81c784' }
+        : { text: 'Sem aviso', color: '#9a9991' };
     }
   };
 
@@ -129,7 +146,13 @@ export default function Contacts() {
   };
 
   return (
-    <div>
+    <>
+      <div className="view-header">
+        <h1>Leads do site</h1>
+        <button className="leads-refresh" onClick={loadContacts}>Atualizar</button>
+      </div>
+      <div className="view-body">
+      {resendError && <p className="leads-error" role="alert">{resendError}</p>}
       <div className="contacts__toolbar">
         <input
           className="contacts__search"
@@ -148,15 +171,12 @@ export default function Contacts() {
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
-        <button className="btn btn--secondary" style={{ padding: '10px 18px', fontSize: '0.82rem' }} onClick={loadContacts}>
-          Atualizar
-        </button>
       </div>
 
       {loading ? (
         <div className="empty-state"><p>Carregando...</p></div>
       ) : filtered.length === 0 ? (
-        <div className="empty-state"><p>Nenhum contato encontrado.</p></div>
+        <div className="empty-state"><p>Nenhum lead encontrado.</p></div>
       ) : (
         <div className="dash-recent">
           <table className="data-table">
@@ -170,7 +190,7 @@ export default function Contacts() {
                 <th>Empresa</th>
                 <th>Serviço</th>
                 <th>Status</th>
-                <th>WhatsApp</th>
+                <th>Aviso WhatsApp</th>
                 <th>Data</th>
               </tr>
             </thead>
@@ -218,18 +238,19 @@ export default function Contacts() {
                     </span>
                   </td>
                   <td>
-                    {c.whatsapp_sent ? (
-                      <span style={{ color: '#81c784', fontSize: '0.8rem' }}>Enviado</span>
-                    ) : (
+                    <span style={{ color: notifyLabel(c).color, fontSize: '0.8rem' }} title={c.notify_error || undefined}>
+                      {notifyLabel(c).text}
+                    </span>
+                    {c.notify_status !== 'sent' && (
                       <button
-                        className="btn btn--primary"
-                        style={{ padding: '4px 10px', fontSize: '0.72rem' }}
+                        className="leads-resend"
+                        disabled={resendingId === c.id}
                         onClick={(e) => {
                           e.stopPropagation();
                           handleResendWhatsApp(c);
                         }}
                       >
-                        Enviar
+                        {resendingId === c.id ? 'Reenviando…' : 'Reenviar aviso'}
                       </button>
                     )}
                   </td>
@@ -348,5 +369,6 @@ export default function Contacts() {
         </div>
       )}
     </div>
+    </>
   );
 }

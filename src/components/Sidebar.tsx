@@ -9,11 +9,13 @@ import {
   Zap, 
   Package, 
   Settings,
-  LogOut
+  LogOut,
+  Globe
 } from 'lucide-react';
 import { supabase } from '../services/supabaseClient';
 
-export type ViewType = 
+export type ViewType =
+  | 'leads'
   | 'pipeline' 
   | 'deals' 
   | 'service' 
@@ -40,6 +42,12 @@ export function Sidebar({ activeView, onChangeView, userRole }: SidebarProps) {
       </div>
 
       <nav className="sidebar-nav">
+        <button
+          className={`nav-item ${activeView === 'leads' ? 'active' : ''}`}
+          onClick={() => onChangeView('leads')}
+        >
+          <Globe size={18} /> Leads do site
+        </button>
         <button 
           className={`nav-item ${activeView === 'pipeline' ? 'active' : ''}`}
           onClick={() => onChangeView('pipeline')}

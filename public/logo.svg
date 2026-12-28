@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 324" role="img" aria-label="Vertex Consulting">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#f2e2ac"/>
+      <stop offset="0.35" stop-color="#d9b878"/>
+      <stop offset="0.7" stop-color="#a87f3e"/>
+      <stop offset="1" stop-color="#6e4f1e"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="0.55" stop-color="#8c8c8c"/>
+      <stop offset="1" stop-color="#555555"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.5 9.0 L141.0 11.5 L160.5 28.0 L210.5 109.0 L207.0 106.5 L201.0 112.5 L188.0 113.5 L153.0 111.5 L123.0 65.5 L37.0 65.5 L6.5 19.0 L6.5 9.0 Z" fill="url(#graphite)"/>
+  <path d="M359.5 7.0 L391.0 7.5 L384.5 24.0 L209.5 314.0 L187.0 316.5 L46.5 92.0 L109.0 91.5 L190.0 215.5 L311.5 12.0 L317.0 7.5 L359.5 7.0 Z" fill="url(#gold)"/>
+</svg>

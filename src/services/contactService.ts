@@ -1,7 +1,9 @@
 import { supabase } from './supabaseClient';
-import { syncLeadToBolten, updateBoltenOpportunity } from './boltenService';
+import { updateBoltenOpportunity } from './boltenService';
 import type { ContactData, ContactStatus, Priority, DashboardMetrics } from '../types';
 
+// Lead do site entra pelo servidor (/api/lead): grava em contacts,
+// sincroniza Bolten e avisa Anderson + Patrick no WhatsApp via WA-AKG.
 export async function createContact(data: {
   name: string;
   email: string;
@@ -11,60 +13,34 @@ export async function createContact(data: {
   message: string;
   has_site: string;
   instagram: string;
-}): Promise<{ contact: ContactData | null; whatsappSent: boolean }> {
-  // Gera o ID no cliente: evita o SELECT pós-insert (que o RLS bloqueia p/ anon)
-  const id = crypto.randomUUID();
-  const diagnosticToken = crypto.randomUUID();
-  const diagnosticInviteAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
-
-  const { error } = await supabase
-    .from('contacts')
-    .insert([{
-      id,
-      ...data,
-      status: 'Novo',
-      priority: 'Média',
-      notes: '',
-      whatsapp_sent: false,
-      diagnostic_token: diagnosticToken,
-      diagnostic_invite_at: diagnosticInviteAt,
-      diagnostic_invite_sent: false,
-      diagnostic_completed_at: null,
-      created_at: new Date().toISOString(),
-    }]);
-
-  if (error) {
-    console.error('Erro ao salvar contato:', error);
-    throw error;
+  website?: string;
+}): Promise<{ id: string | null; notifyStatus: string | null }> {
+  const res = await fetch('/api/lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new Error(body?.error || 'Não conseguimos enviar agora. Tente novamente.');
   }
+  return { id: body?.id ?? null, notifyStatus: body?.notifyStatus ?? null };
+}
 
-  // Cria contato + oportunidade no Bolten e grava os IDs no registro
-  const bolten = await syncLeadToBolten(data);
-  if (bolten) {
-    await supabase
-      .from('contacts')
-      .update({
-        bolten_contact_id: bolten.contactId,
-        bolten_opportunity_id: bolten.opportunityId,
-      })
-      .eq('id', id);
-  }
-
-  const contact: ContactData | null = {
-    id,
-    ...data,
-    status: 'Novo',
-    priority: 'Média',
-    notes: '',
-    whatsapp_sent: false,
-    diagnostic_token: diagnosticToken,
-    diagnostic_invite_at: diagnosticInviteAt,
-    diagnostic_invite_sent: false,
-    diagnostic_completed_at: null,
-    created_at: new Date().toISOString(),
-  };
-
-  return { contact, whatsappSent: false };
+// Reenvio do aviso WhatsApp pelo CRM (servidor valida a sessão).
+export async function resendLeadNotification(id: string): Promise<{ notifyStatus: string; alreadySent?: boolean }> {
+  const { data: { session } } = await supabase.auth.getSession();
+  const res = await fetch('/api/lead-resend', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session?.access_token ?? ''}`,
+    },
+    body: JSON.stringify({ id }),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error || 'Não conseguimos reenviar o aviso.');
+  return body;
 }
 
 export async function fetchContacts(): Promise<ContactData[]> {

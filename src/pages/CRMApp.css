@@ -926,3 +926,29 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Leads do site */
+.leads-refresh,.leads-resend{background:rgba(198,153,47,.12);border:1px solid rgba(198,153,47,.45);color:var(--gold-bright,#e0bd7d);border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.leads-resend{display:block;margin-top:6px;padding:4px 10px;font-size:12px}
+.leads-resend:disabled{opacity:.55;cursor:wait}
+.leads-error{color:#e57373;margin:0 0 14px;font-size:14px}
+.contacts__toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.contacts__search,.contacts__filter{background:var(--ink-2,#171612);border:1px solid var(--card-border,rgba(255,255,255,.12));color:inherit;border-radius:6px;padding:10px 12px;font-size:14px}
+.contacts__search{flex:1;min-width:220px}
+.dash-recent{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
+.data-table th{text-align:left;color:var(--muted,#9a9991);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--card-border,rgba(255,255,255,.12))}
+.data-table td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+.data-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.contact-link{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.contact-link:hover{color:var(--gold-bright,#e0bd7d)}
+.status-badge{border:1px solid rgba(198,153,47,.4);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.empty-state{padding:48px 0;text-align:center;color:var(--muted,#9a9991)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:120;display:grid;place-items:center;padding:18px}
+.modal{width:min(560px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--ink-2,#171612);border:1px solid var(--card-border,rgba(255,255,255,.14));border-radius:10px;padding:24px}
+.modal__header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal__close{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
+.modal__field{margin-bottom:14px}
+.modal__field label{display:block;color:var(--muted,#9a9991);font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.modal__field select,.modal__field textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--card-border,rgba(255,255,255,.14));color:inherit;border-radius:6px;padding:10px}
+.modal__actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}

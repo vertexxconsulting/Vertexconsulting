@@ -22,10 +22,10 @@ const projects: Project[] = [
   { name: 'OBPC Casa de Restauração', kind: 'Site e aplicativo da igreja', href: 'https://obpccasaderestauracao.vercel.app', text: 'Site da igreja em Telêmaco Borba com cultos, ministérios, voluntários e transmissão ao vivo.' },
   { name: 'Base Mídia', kind: 'Presença digital', href: 'https://usebasemidia.com.br', text: 'Página de uma gestão de tráfego que começa pelo diagnóstico do gargalo, não pelo botão de anunciar.' },
   { name: 'Eltinho da Viola', kind: 'Página de artista', href: 'https://eltinhodaviola.vercel.app', text: 'Apresentação do músico com agenda, cidades por onde passou e orçamento direto pelo WhatsApp.' },
-  { name: 'Tem Data?', kind: 'Pré-lançamento · vitrine em formação', href: 'https://datou-five.vercel.app', text: 'Vitrine de fornecedores de eventos de Telêmaco Borba em formação, com perfis rotulados como demonstração até a empresa confirmar.' },
+  { name: 'Tem Data?', kind: 'Pré-lançamento · vitrine em formação', href: 'https://temdata.vercel.app', text: 'Vitrine de fornecedores de eventos de Telêmaco Borba em formação, com perfis rotulados como demonstração até a empresa confirmar.' },
   { name: 'CaBeni', kind: 'Loja de achadinhos · produto próprio', href: 'https://cabeni.vercel.app', text: 'Loja de ofertas conferidas do Mercado Livre e da Shopee, com curadoria e link direto pro produto certo.' },
-  { name: 'CRM de WhatsApp', kind: 'Sistema de atendimento', href: 'https://wacrm-andersonalves.vercel.app', text: 'Atendimento e gestão de conversas no WhatsApp num lugar só: histórico, status e resposta organizada pra equipe.' },
-  { name: 'Teleprompter', kind: 'Estúdio de gravação', badge: 'Em construção', text: 'Estúdio de teleprompter para gravar vídeos lendo o roteiro na tela, sem perder o olhar pra câmera. Em desenvolvimento.' },
+  { name: 'CRM de WhatsApp', kind: 'Sistema de atendimento', href: 'https://vertex-wacrm.vercel.app', text: 'Atendimento e gestão de conversas no WhatsApp num lugar só: histórico, status e resposta organizada pra equipe.' },
+  { name: 'Teleprompter', kind: 'Estúdio de gravação', badge: 'Em construção', href: 'https://teleprompterprostudio.vercel.app', text: 'Estúdio de teleprompter para gravar vídeos lendo o roteiro na tela, sem perder o olhar pra câmera. Em desenvolvimento.' },
 ];
 
 const painPoints = [
